@@ -6,9 +6,16 @@ KSIS-MIFS 연동장비 추가 제안용 코드. 판독관이 그림판으로 표
 
 - 코드·사용법: [`pandok-mlops/README.md`](pandok-mlops/README.md)
 - 모델 가중치 목록·반입 절차: [`pandok-mlops/offline/MODEL_WEIGHTS.md`](pandok-mlops/offline/MODEL_WEIGHTS.md)
-- 모델 가중치 파일: 릴리스 **weights-v1** (Actions → `weights-release` 워크플로가 생성, 2GB 초과 파일은 조각)
+- 모델 가중치 파일: 두 가지 경로로 올라가 있음 (같은 파일, 같은 SHA-256)
+  - **git 브랜치 `weights-01` … `weights-12`** — 90 MiB 조각. `github.com` 주소만 쓰므로 회사 프록시가 릴리스 다운로드 주소를 막아도 받을 수 있음
+  - 릴리스 **weights-v1** — 2GB 초과 파일만 조각
+
+> 코드만 받을 때는 가중치 브랜치(약 20GB)까지 받지 않도록 **`--single-branch`** 를 꼭 붙이세요.
 
 ```bash
-gh release download weights-v1 -R SongJae/msis -D weights_release
-python pandok-mlops/offline/assemble_weights.py --assets weights_release --out bundle/models
+# 1) 코드
+git clone --single-branch https://github.com/SongJae/MSIS.git
+cd MSIS
+# 2) 가중치 (git 만 사용, 끊기면 다시 실행하면 이어 받음) → 합치기 + SHA-256 검증
+python pandok-mlops/offline/download_weights_git.py --out weights_git --assemble bundle/models
 ```
