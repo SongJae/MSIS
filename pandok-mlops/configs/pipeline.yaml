@@ -11,6 +11,7 @@ models:
   paddleocr_rec_dir: paddleocr/korean_PP-OCRv5_mobile_rec
   qwen3_vl_dir: qwen3-vl/Qwen3-VL-8B-Instruct     # vLLM serve 에 이 폴더를 지정
   rfdetr_pretrain: rfdetr/rf-detr-medium.pth      # 사전학습 가중치(미세조정 시작점)
+  rfdetr_pretrain_large: rfdetr/rf-detr-large-2026.pth   # rfdetr 1.13.2 의 Large 가중치 파일명
   mmrotate:
     checkpoint: mmrotate/rotated_rtmdet_l-3x-dota.pth
     backbone_pretrain: mmrotate/cspnext-l_imagenet.pth  # 설정 파일 init_cfg 의 URL 대신 사용

@@ -34,9 +34,7 @@ def main():
     from rfdetr import RFDETRLarge, RFDETRMedium
 
     Model = {"medium": RFDETRMedium, "large": RFDETRLarge}[a.size]
-    pre = cfg["models"]["rfdetr_pretrain"]
-    if a.size == "large":
-        pre = pre.replace("medium", "large")
+    pre = cfg["models"]["rfdetr_pretrain_large" if a.size == "large" else "rfdetr_pretrain"]
     model = Model(pretrain_weights=str(model_path(cfg, pre)))
 
     params = {"size": a.size, "epochs": a.epochs, "batch_size": a.batch_size, "grad_accum": a.grad_accum,

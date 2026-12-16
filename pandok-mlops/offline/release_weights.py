@@ -119,9 +119,10 @@ def do_tar_dir(tag, work, folder: Path, asset: str, target: str):
 def do_hf_cache(m, tag, work, cache: Path):
     from huggingface_hub import hf_hub_download
 
-    os.environ["HF_HOME"] = str(cache)
+    # HF_HOME 은 huggingface_hub import 시점에 읽히므로 환경변수 대신 cache_dir 를 직접 지정(HF_HOME/hub 구조)
     for f in m["files"]:
-        hf_hub_download(m["source"]["repo"], f["name"])
+        p = hf_hub_download(m["source"]["repo"], f["name"], cache_dir=str(cache / "hub"))
+        print(f"  OK {f['name']} → hf_cache ({Path(p).stat().st_size/1e6:.1f}MB)")
     return {"repo": m["source"]["repo"], "files": []}  # hf_cache 폴더는 마지막에 한 번에 묶어 올림
 
 
@@ -137,8 +138,14 @@ def do_rfdetr(m, tag, work, cache: Path):
         getattr(rfdetr, m["source"]["class"])()
     finally:
         os.chdir(cwd)
+    # rfdetr 1.13+ 는 작업 폴더가 아니라 ~/.cache/roboflow/models 에 받는다 → 해당 크기 파일을 모아 옴
+    key = "medium" if "Medium" in m["source"]["class"] else "large"
+    for cand_dir in (d, Path.home() / ".cache" / "roboflow" / "models"):
+        for p in sorted(cand_dir.glob("*.pth")):
+            if key in p.name and not (d / p.name).exists():
+                shutil.copy(p, d / p.name)
     files = []
-    for p in sorted(d.glob("*.pth")):
+    for p in sorted(x for x in d.glob("*.pth") if key in x.name):
         n, digest = p.stat().st_size, sha256(p)
         assets = split_and_upload(tag, p, safe(f"{m['id']}--{p.name}"), work)
         files.append({"name": p.name, "target_path": f"{m['target'].rstrip('/')}/{p.name}", "bytes": n,

@@ -5,7 +5,7 @@
 `bundle/models/weights_lock.json`(파일별 SHA-256·커밋 해시)과 `bundle/MANIFEST.sha256` 을 첨부하세요.
 
 - 크기는 공급처(Hugging Face 등)에 표시된 값으로, 2026-12-16에 확인했습니다.
-- "확인 필요"는 공급처가 크기를 따로 공개하지 않는 파일입니다. 받은 뒤 `weights_lock.json` 에 실제 크기가 기록됩니다.
+- RF-DETR·MMRotate 크기는 2026-12-16 실제로 받아 확인한 값입니다. 모든 파일의 정확한 크기·SHA-256 은 `weights_lock.json` 에 있습니다.
 - 반입 위치는 `PANDOK_MODEL_ROOT`(기본 `/opt/pandok/models`) 기준입니다.
 
 ## 1. 반입 목록
@@ -17,15 +17,26 @@
 | 3 | PP-OCRv5 한국어 인식 | 주기 글자 인식 | HF `PaddlePaddle/korean_PP-OCRv5_mobile_rec` | `inference.pdiparams`, `inference.json`, `inference.yml`, `config.json` | 13.3 MB (+0.5 MB) | Apache 2.0 | `paddleocr/korean_PP-OCRv5_mobile_rec/` | ✔ |
 | 4 | Qwen3-VL-8B-Instruct | 주기 정규화(VLM) | HF `Qwen/Qwen3-VL-8B-Instruct` | safetensors 4개 + 설정·토크나이저 10개 | 4.9 + 4.9 + 5.0 + 2.7 GB ≈ **17.5 GB** | Apache 2.0 | `qwen3-vl/Qwen3-VL-8B-Instruct/` | ✔ |
 | 5 | DINOv2-Small | RF-DETR 백본 구성 참조 | HF `facebook/dinov2-small` | `config.json`, `model.safetensors`, `preprocessor_config.json` | 88.2 MB | Apache 2.0 | `hf_cache/` (HF 캐시 형식) | ✔ |
-| 6 | RF-DETR Medium | 수평 박스 탐지 사전학습 | rfdetr 패키지 공식 배포 | `rf-detr-medium.pth` | 확인 필요 | Apache 2.0 | `rfdetr/` | ✔ |
-| 7 | RF-DETR Large | 수평 박스 탐지(대형) | rfdetr 패키지 공식 배포 | `rf-detr-large.pth` | 확인 필요 | Apache 2.0 | `rfdetr/` | 선택 |
-| 8 | RTMDet-R L (DOTA, 3x) | 회전 박스 탐지 사전학습 | OpenMMLab (MMRotate `metafile.yml` 의 URL) | `rotated_rtmdet_l-3x-dota.pth` | 확인 필요 | Apache 2.0 ※ | `mmrotate/` | ✔ |
-| 9 | CSPNeXt-L (ImageNet) | RTMDet-R 백본 초기화 | OpenMMLab (설정 파일 `init_cfg` 의 URL) | `cspnext-l_imagenet.pth` | 확인 필요 | Apache 2.0 | `mmrotate/` | ✔ |
+| 6 | RF-DETR Medium | 수평 박스 탐지 사전학습 | rfdetr 패키지 공식 배포 (rfdetr 1.13.2) | `rf-detr-medium.pth` | 386 MB | Apache 2.0 | `rfdetr/` | ✔ |
+| 7 | RF-DETR Large | 수평 박스 탐지(대형) | rfdetr 패키지 공식 배포 (rfdetr 1.13.2) | `rf-detr-large-2026.pth` | 130 MB | Apache 2.0 | `rfdetr/` | 선택 |
+| 8 | RTMDet-R L (DOTA, 3x) | 회전 박스 탐지 사전학습 | OpenMMLab (MMRotate `metafile.yml` 의 URL) | `rotated_rtmdet_l-3x-dota.pth` | 444.5 MB | Apache 2.0 ※ | `mmrotate/` | ✔ |
+| 9 | CSPNeXt-L (ImageNet) | RTMDet-R 백본 초기화 | OpenMMLab (설정 파일 `init_cfg` 의 URL) | `cspnext-l_imagenet.pth` | 109.0 MB | Apache 2.0 | `mmrotate/` | ✔ |
 
 ※ RTMDet-R 가중치는 DOTA 데이터(학술 목적 조건)로 학습된 것입니다. 코드·가중치 라이선스와 별도로 사업 사용 가능 여부를 법무에 확인하세요.
 필요 없다면 `load_from` 을 빼고 CSPNeXt 백본에서 바로 학습할 수 있습니다(정확도는 다소 낮아질 수 있음).
 
-**필수 합계 약 18.6 GB 이상**(6·8·9번 크기 제외, Qwen3-VL 이 대부분). 선택 모델까지 받으면 약 0.2 GB 이상 더 늘어납니다.
+**필수 합계 약 19.5 GB**(Qwen3-VL 17.5 GB가 대부분), 선택 모델(SAM 2.1 Small, RF-DETR Large) 포함 시 약 19.8 GB.
+
+## 1-1. GitHub 릴리스에서 받기 (비공개 저장소 `SongJae/msis`, 릴리스 `weights-v1`)
+
+모든 가중치가 이 저장소의 릴리스에 올라가 있습니다. 2GB를 넘는 파일(Qwen3-VL 샤드)은 `.part000`… 조각으로 나뉘어 있습니다.
+
+```bash
+gh auth login                                                  # 비공개 저장소라 로그인 필요
+gh release download weights-v1 -R SongJae/msis -D weights_release
+python offline/assemble_weights.py --assets weights_release --out /opt/pandok/models   # 조각 합치기 + SHA-256 검증
+```
+`assemble_weights.py` 는 표준 라이브러리만 쓰므로, 조각째로 반입해 폐쇄망에서 합쳐도 됩니다.
 
 ## 2. 가중치 외에 함께 반입해야 하는 것
 

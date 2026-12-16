@@ -41,9 +41,8 @@ def fetch_hf(m: dict, models_dir: Path) -> dict:
     meta = {s.rfilename: s for s in info.siblings}
     entries = []
     if m.get("cache_format"):   # HF 캐시 구조로 받기(라이브러리가 repo id 로 찾을 때)
-        os.environ["HF_HOME"] = str(models_dir / "hf_cache")
-        for name in sorted(wanted):
-            path = Path(hf_hub_download(src["repo"], name, revision=commit))
+        for name in sorted(wanted):  # HF_HOME/hub 구조로 저장(import 후 HF_HOME 변경은 반영되지 않으므로 cache_dir 지정)
+            path = Path(hf_hub_download(src["repo"], name, revision=commit, cache_dir=str(models_dir / "hf_cache" / "hub")))
             entries.append((name, path))
     else:
         dst = models_dir / m["target"]
@@ -77,6 +76,11 @@ def fetch_rfdetr(m: dict, models_dir: Path) -> dict:
         getattr(rfdetr, m["source"]["class"])()
     finally:
         os.chdir(cwd)
+    # rfdetr 1.13+ 는 ~/.cache/roboflow/models 에 받는다 → 번들로 복사
+    for name in [f["name"] for f in m["files"]]:
+        cached = Path.home() / ".cache" / "roboflow" / "models" / name
+        if cached.exists() and not (dst / name).exists():
+            shutil.copy(cached, dst / name)
     files = []
     for name in [f["name"] for f in m["files"]]:
         p = dst / name

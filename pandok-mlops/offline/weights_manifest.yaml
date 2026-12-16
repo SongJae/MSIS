@@ -84,20 +84,20 @@ models:
     license: Apache-2.0      # Nano~Large 만 Apache 2.0, XL/2XL 은 PML 1.0 이라 제외
     source: {type: rfdetr-warmup, class: RFDETRMedium}
     files:
-      - {name: rf-detr-medium.pth, size: 확인 필요(약 1~2억 파라미터급)}
+      - {name: rf-detr-medium.pth, size: 386 MB}
     target: rfdetr/
     config_key: models.rfdetr_pretrain
     required: true
-    note: rfdetr 패키지가 공식 저장소에서 내려받는 파일을 그대로 반입. 파일명은 warmup 결과로 확인.
+    note: rfdetr 1.13.2 기준 ~/.cache/roboflow/models 에 받아짐(패키지가 MD5 검증). 파일명은 rfdetr 버전에 따라 바뀔 수 있음.
 
   - id: rf-detr-large
     role: 수평 박스 탐지 사전학습 가중치(대형, 선택)
     license: Apache-2.0
     source: {type: rfdetr-warmup, class: RFDETRLarge}
     files:
-      - {name: rf-detr-large.pth, size: 확인 필요}
+      - {name: rf-detr-large-2026.pth, size: 130 MB}
     target: rfdetr/
-    config_key: --size large
+    config_key: models.rfdetr_pretrain_large
     required: false
 
   - id: rotated_rtmdet_l-3x-dota
@@ -105,7 +105,7 @@ models:
     license: Apache-2.0      # 코드·가중치. 단, DOTA 데이터 자체는 학술 목적 조건 — 법무 확인
     source: {type: mmrotate-metafile, config_dir: configs/rotated_rtmdet, match: [rtmdet_l, 3x-dota]}
     files:
-      - {name: rotated_rtmdet_l-3x-dota.pth, size: 확인 필요}
+      - {name: rotated_rtmdet_l-3x-dota.pth, size: 444.5 MB}
     target: mmrotate/
     config_key: models.mmrotate.checkpoint
     required: true
@@ -115,7 +115,7 @@ models:
     license: Apache-2.0
     source: {type: mmrotate-config-url, pattern: cspnext}
     files:
-      - {name: cspnext-l_imagenet.pth, size: 확인 필요}
+      - {name: cspnext-l_imagenet.pth, size: 109.0 MB}
     target: mmrotate/
     config_key: models.mmrotate.backbone_pretrain
     required: true
