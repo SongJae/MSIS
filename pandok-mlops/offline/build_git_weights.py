@@ -1,4 +1,4 @@
-"""(GitHub Actions 전용) 릴리스 가중치를 받아 90 MiB 조각으로 다시 자르고 weights-NN 브랜치에 올린다.
+"""(GitHub Actions 전용) 릴리스 가중치를 받아 90 MiB 조각으로 다시 자르고 묶음(weights-NN)별 zip 또는 브랜치로 올린다.
 브랜치마다 독립된 저장소처럼 만들어(히스토리 1개 커밋) 강제 push 한다.
 """
 import argparse, json, os, shutil, subprocess
@@ -19,11 +19,22 @@ def asset_ids(repo, tag):
     return {n: i for i, n in (l.split(" ", 1) for l in out.split("\n") if l)}
 
 
+README_ZIP = """판독영상 MLOps 모델 가중치 (zip 묶음)
+1) 모든 pandok-weights-NN-of-MM.zip 을 같은 폴더(예: weights_zip)에 풉니다. → weights_zip/weights-01, weights-02 …
+2) python weights_zip/weights-01/assemble_weights.py --assets weights_zip/weights-* --out /opt/pandok/models
+   (Windows: --assets 뒤에 폴더를 하나씩 나열하거나 PowerShell 에서 (Get-ChildItem weights_zip -Directory).FullName 사용)
+   조각을 합치고 파일마다 SHA-256 을 검증합니다. 파이썬 표준 라이브러리만 사용합니다.
+"""
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", required=True)
     ap.add_argument("--work", default="/mnt/gw")
-    ap.add_argument("--only", nargs="*", default=[], help="일부 브랜치만 (예: weights-03)")
+    ap.add_argument("--only", nargs="*", default=[], help="일부 묶음만 (예: weights-03)")
+    ap.add_argument("--mode", choices=["git", "zip"], default="git",
+                    help="git: weights-NN 브랜치로 push / zip: 묶음마다 zip 을 만들어 릴리스에 업로드")
+    ap.add_argument("--zip-tag", default="weights-zip-v1")
     a = ap.parse_args()
     lock = json.load(open(HERE / "weights_lock_git.json", encoding="utf-8"))
     ids = asset_ids(a.repo, lock["tag"])
@@ -36,6 +47,26 @@ def main():
     url = f"https://x-access-token:{token}@github.com/{a.repo}.git"
 
     def push(b):
+        if a.mode == "zip":
+            return upload_zip(b)
+        push_git(b)
+
+    def upload_zip(b):
+        import zipfile
+        d = work / b
+        shutil.copy(HERE / "weights_lock_git.json", d / "weights_lock.json")
+        shutil.copy(HERE / "assemble_weights.py", d / "assemble_weights.py")
+        (d / "README.txt").write_text(README_ZIP, encoding="utf-8")
+        total = len(lock["branches"])
+        z = work / f"pandok-weights-{b.split('-')[1]}-of-{total:02d}.zip"
+        with zipfile.ZipFile(z, "w", zipfile.ZIP_STORED, allowZip64=True) as zf:   # 가중치는 압축 효과가 없어 무압축 보관
+            for p in sorted(d.iterdir()):
+                zf.write(p, f"{b}/{p.name}")
+        shutil.rmtree(d)
+        run(["gh", "release", "upload", a.zip_tag, str(z), "--clobber", "-R", a.repo])
+        z.unlink()
+
+    def push_git(b):
         d = work / b
         shutil.copy(HERE / "weights_lock_git.json", d / "weights_lock.json")
         shutil.copy(HERE / "assemble_weights.py", d / "assemble_weights.py")

@@ -27,23 +27,21 @@
 
 **필수 합계 약 19.5 GB**(Qwen3-VL 17.5 GB가 대부분), 선택 모델(SAM 2.1 Small, RF-DETR Large) 포함 **릴리스 전체 19.82 GB**(37개 파일).
 
-## 1-1. git 브랜치로 받기 (권장 — `github.com` 만 사용)
+## 1-1. zip 으로 받기 (권장 — 릴리스 `weights-zip-v1`)
 
-회사 프록시가 릴리스 다운로드 주소(`release-assets.githubusercontent.com`)를 막는 경우가 많아,
-같은 가중치를 90 MiB 조각으로 잘라 저장소 브랜치 `weights-01` … `weights-12` 에도 올려 두었습니다 (브랜치당 약 1.8 GB).
-필요한 것은 **git 과 python 3.8 이상**뿐이고, 접속 주소는 `github.com` 하나입니다.
+릴리스 화면에서 파일을 눌러 받으면 됩니다. 가중치는 약 1.8 GB짜리 zip 12개, 코드는 `pandok-mlops-code.zip` 입니다.
+큰 파일(Qwen3-VL 샤드 등)은 zip 안에 90 MiB 조각(`.c000` …)으로 들어 있어서, 12개를 모두 받은 뒤 합쳐야 합니다.
 
+1. `pandok-weights-01-of-12.zip` ~ `12-of-12.zip` 를 모두 같은 폴더(예: `weights_zip`)에 풉니다 → `weights_zip/weights-01` … `weights-12`
+2. 합치기 + SHA-256 검증 (표준 라이브러리만 사용, 폐쇄망에서 실행해도 됨):
 ```bash
-git clone --single-branch https://github.com/SongJae/MSIS.git        # 코드만 (가중치 브랜치 제외)
-cd MSIS
-python pandok-mlops/offline/download_weights_git.py --out weights_git  # 12개 브랜치를 하나씩 clone, 끊기면 재실행 시 이어 받음
-python pandok-mlops/offline/assemble_weights.py --assets weights_git/weights-* --out /opt/pandok/models   # 합치기 + SHA-256 검증
+python weights_zip/weights-01/assemble_weights.py --assets weights_zip/weights-* --out /opt/pandok/models
 ```
-- 비공개 저장소라 clone 할 때 GitHub 아이디와 **Personal Access Token**(비밀번호 대신)을 입력합니다. 토큰은 GitHub → Settings → Developer settings → Personal access tokens 에서 `repo` 읽기 권한으로 발급합니다.
-- 브랜치를 손으로 하나씩 받아도 됩니다: `git clone --depth 1 --single-branch -b weights-01 https://github.com/SongJae/MSIS.git weights_git/weights-01`
-- `weights_git` 폴더째(조각 상태)로 반입해 폐쇄망에서 합쳐도 됩니다. 합친 뒤 `weights_git` 은 지워도 됩니다.
+Windows PowerShell: `python weights_zip\weights-01\assemble_weights.py --assets (Get-ChildItem weights_zip -Directory).FullName --out D:\pandok\models`
 
-## 1-2. GitHub 릴리스에서 받기 (릴리스 `weights-v1`, 다운로드 주소가 열려 있을 때)
+zip 파일 자체의 SHA-256 은 릴리스의 `SHA256SUMS.txt` 에 있습니다.
+
+## 1-2. 원본 파일 릴리스에서 받기 (릴리스 `weights-v1`, gh CLI 사용)
 
 모든 가중치가 이 저장소의 릴리스에 올라가 있습니다. 2GB를 넘는 파일(Qwen3-VL 샤드)은 `.part000`… 조각으로 나뉘어 있습니다.
 
