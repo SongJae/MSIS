@@ -3,6 +3,12 @@
 name: weights-release
 
 on:
+  # 가중치 목록(weights_manifest.yaml)이 바뀌어 main 에 올라오면 자동 실행
+  push:
+    branches: [main]
+    paths:
+      - pandok-mlops/offline/weights_manifest.yaml
+      - .github/workflows/weights-release.yml
   workflow_dispatch:
     inputs:
       tag:
@@ -27,6 +33,9 @@ jobs:
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       HF_HUB_ENABLE_HF_TRANSFER: "0"
+      TAG: ${{ inputs.tag || 'weights-v1' }}
+      INCLUDE_OPTIONAL: ${{ github.event_name == 'push' && 'true' || inputs.include_optional }}
+      ONLY: ${{ inputs.only || '' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -48,13 +57,13 @@ jobs:
 
       - name: 릴리스 만들기 (없으면)
         run: |
-          gh release view "${{ inputs.tag }}" >/dev/null 2>&1 || \
-          gh release create "${{ inputs.tag }}" --title "Model weights (${{ inputs.tag }})" \
+          gh release view "${{ env.TAG }}" >/dev/null 2>&1 || \
+          gh release create "${{ env.TAG }}" --title "Model weights (${{ env.TAG }})" \
             --notes "폐쇄망 반입용 모델 가중치. 받는 법: pandok-mlops/offline/MODEL_WEIGHTS.md 와 assemble_weights.py 참고. 2GB 넘는 파일은 .partNNN 조각으로 나뉘어 있음."
 
       - name: 가중치 받기 → 해시 대조 → 조각 업로드
         run: |
-          ARGS="--tag ${{ inputs.tag }}"
-          if [ "${{ inputs.include_optional }}" = "true" ]; then ARGS="$ARGS --all"; fi
-          if [ -n "${{ inputs.only }}" ]; then ARGS="$ARGS --only ${{ inputs.only }}"; fi
+          ARGS="--tag $TAG"
+          if [ "$INCLUDE_OPTIONAL" = "true" ]; then ARGS="$ARGS --all"; fi
+          if [ -n "$ONLY" ]; then ARGS="$ARGS --only $ONLY"; fi
           python pandok-mlops/offline/release_weights.py $ARGS
