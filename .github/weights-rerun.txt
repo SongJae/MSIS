@@ -1,0 +1,4 @@
+# 이 파일에 모델 id 를 적어 main 에 push 하면 해당 모델만 릴리스에 다시 올립니다. 비우면 전체.
+dinov2-small
+rf-detr-medium
+rf-detr-large

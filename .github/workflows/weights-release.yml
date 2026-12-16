@@ -9,6 +9,7 @@ on:
     paths:
       - pandok-mlops/offline/weights_manifest.yaml
       - .github/workflows/weights-release.yml
+      - .github/weights-rerun.txt
   workflow_dispatch:
     inputs:
       tag:
@@ -65,5 +66,9 @@ jobs:
         run: |
           ARGS="--tag $TAG"
           if [ "$INCLUDE_OPTIONAL" = "true" ]; then ARGS="$ARGS --all"; fi
+          # push 로 실행될 때 .github/weights-rerun.txt 가 있으면 그 안의 모델 id 만 다시 올림(나머지 기록은 유지)
+          if [ -z "$ONLY" ] && [ "${{ github.event_name }}" = "push" ] && [ -s .github/weights-rerun.txt ]; then
+            ONLY=$(grep -v '^#' .github/weights-rerun.txt | tr '\n' ' ')
+          fi
           if [ -n "$ONLY" ]; then ARGS="$ARGS --only $ONLY"; fi
           python pandok-mlops/offline/release_weights.py $ARGS
