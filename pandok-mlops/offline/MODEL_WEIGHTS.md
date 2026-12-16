@@ -27,19 +27,34 @@
 
 **필수 합계 약 19.5 GB**(Qwen3-VL 17.5 GB가 대부분), 선택 모델(SAM 2.1 Small, RF-DETR Large) 포함 **릴리스 전체 19.82 GB**(37개 파일).
 
-## 1-1. zip 으로 받기 (권장 — 릴리스 `weights-zip-v1`)
+## 1-1. 브라우저로 zip 받기 (권장 — 회사 프록시에서도 "Source code (zip)" 처럼 받아짐)
 
-릴리스 화면에서 파일을 눌러 받으면 됩니다. 가중치는 약 1.8 GB짜리 zip 12개, 코드는 `pandok-mlops-code.zip` 입니다.
-큰 파일(Qwen3-VL 샤드 등)은 zip 안에 90 MiB 조각(`.c000` …)으로 들어 있어서, 12개를 모두 받은 뒤 합쳐야 합니다.
+가중치를 90 MiB 조각으로 잘라 저장소 브랜치 `weights-01` … `weights-12` 에 넣어 두었습니다.
+GitHub 에 로그인한 브라우저에서 아래 링크를 누르면 브랜치 전체가 zip 으로 받아집니다 (각 약 1.5 GB).
 
-1. `pandok-weights-01-of-12.zip` ~ `12-of-12.zip` 를 모두 같은 폴더(예: `weights_zip`)에 풉니다 → `weights_zip/weights-01` … `weights-12`
+  - [weights-01.zip](https://github.com/SongJae/MSIS/archive/refs/heads/weights-01.zip)
+  - [weights-02.zip](https://github.com/SongJae/MSIS/archive/refs/heads/weights-02.zip)
+  - [weights-03.zip](https://github.com/SongJae/MSIS/archive/refs/heads/weights-03.zip)
+  - [weights-04.zip](https://github.com/SongJae/MSIS/archive/refs/heads/weights-04.zip)
+  - [weights-05.zip](https://github.com/SongJae/MSIS/archive/refs/heads/weights-05.zip)
+  - [weights-06.zip](https://github.com/SongJae/MSIS/archive/refs/heads/weights-06.zip)
+  - [weights-07.zip](https://github.com/SongJae/MSIS/archive/refs/heads/weights-07.zip)
+  - [weights-08.zip](https://github.com/SongJae/MSIS/archive/refs/heads/weights-08.zip)
+  - [weights-09.zip](https://github.com/SongJae/MSIS/archive/refs/heads/weights-09.zip)
+  - [weights-10.zip](https://github.com/SongJae/MSIS/archive/refs/heads/weights-10.zip)
+  - [weights-11.zip](https://github.com/SongJae/MSIS/archive/refs/heads/weights-11.zip)
+  - [weights-12.zip](https://github.com/SongJae/MSIS/archive/refs/heads/weights-12.zip)
+
+1. 12개를 모두 같은 폴더(예: `weights_zip`)에 풉니다 → `MSIS-weights-01` … `MSIS-weights-12`
 2. 합치기 + SHA-256 검증 (표준 라이브러리만 사용, 폐쇄망에서 실행해도 됨):
 ```bash
-python weights_zip/weights-01/assemble_weights.py --assets weights_zip/weights-* --out /opt/pandok/models
+python weights_zip/MSIS-weights-01/assemble_weights.py --assets weights_zip/MSIS-weights-* --out /opt/pandok/models
 ```
-Windows PowerShell: `python weights_zip\weights-01\assemble_weights.py --assets (Get-ChildItem weights_zip -Directory).FullName --out D:\pandok\models`
+Windows PowerShell: `python weights_zip\MSIS-weights-01\assemble_weights.py --assets (Get-ChildItem weights_zip -Directory).FullName --out D:\pandok\models`
 
-zip 파일 자체의 SHA-256 은 릴리스의 `SHA256SUMS.txt` 에 있습니다.
+> git 으로 받을 때는 코드 저장소를 `git clone --single-branch` 로 받아야 가중치 브랜치(약 20 GB)까지 받지 않습니다.
+
+## 1-1b. 릴리스 `weights-zip-v1` (같은 내용을 zip 12개로, 릴리스 다운로드 주소가 열려 있을 때)
 
 ## 1-2. 원본 파일 릴리스에서 받기 (릴리스 `weights-v1`, gh CLI 사용)
 
