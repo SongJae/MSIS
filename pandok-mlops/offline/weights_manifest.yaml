@@ -84,7 +84,7 @@ models:
     license: Apache-2.0      # Nano~Large 만 Apache 2.0, XL/2XL 은 PML 1.0 이라 제외
     source: {type: rfdetr-warmup, class: RFDETRMedium}
     files:
-      - {name: rf-detr-medium.pth, size: 386 MB}
+      - {name: rf-detr-medium.pth, size: 405.0 MB}
     target: rfdetr/
     config_key: models.rfdetr_pretrain
     required: true
@@ -95,7 +95,7 @@ models:
     license: Apache-2.0
     source: {type: rfdetr-warmup, class: RFDETRLarge}
     files:
-      - {name: rf-detr-large-2026.pth, size: 130 MB}
+      - {name: rf-detr-large-2026.pth, size: 136.0 MB}
     target: rfdetr/
     config_key: models.rfdetr_pretrain_large
     required: false

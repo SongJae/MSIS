@@ -17,15 +17,15 @@
 | 3 | PP-OCRv5 한국어 인식 | 주기 글자 인식 | HF `PaddlePaddle/korean_PP-OCRv5_mobile_rec` | `inference.pdiparams`, `inference.json`, `inference.yml`, `config.json` | 13.3 MB (+0.5 MB) | Apache 2.0 | `paddleocr/korean_PP-OCRv5_mobile_rec/` | ✔ |
 | 4 | Qwen3-VL-8B-Instruct | 주기 정규화(VLM) | HF `Qwen/Qwen3-VL-8B-Instruct` | safetensors 4개 + 설정·토크나이저 10개 | 4.9 + 4.9 + 5.0 + 2.7 GB ≈ **17.5 GB** | Apache 2.0 | `qwen3-vl/Qwen3-VL-8B-Instruct/` | ✔ |
 | 5 | DINOv2-Small | RF-DETR 백본 구성 참조 | HF `facebook/dinov2-small` | `config.json`, `model.safetensors`, `preprocessor_config.json` | 88.2 MB | Apache 2.0 | `hf_cache/` (HF 캐시 형식) | ✔ |
-| 6 | RF-DETR Medium | 수평 박스 탐지 사전학습 | rfdetr 패키지 공식 배포 (rfdetr 1.13.2) | `rf-detr-medium.pth` | 386 MB | Apache 2.0 | `rfdetr/` | ✔ |
-| 7 | RF-DETR Large | 수평 박스 탐지(대형) | rfdetr 패키지 공식 배포 (rfdetr 1.13.2) | `rf-detr-large-2026.pth` | 130 MB | Apache 2.0 | `rfdetr/` | 선택 |
+| 6 | RF-DETR Medium | 수평 박스 탐지 사전학습 | rfdetr 패키지 공식 배포 (rfdetr 1.13.2) | `rf-detr-medium.pth` | 405.0 MB | Apache 2.0 | `rfdetr/` | ✔ |
+| 7 | RF-DETR Large | 수평 박스 탐지(대형) | rfdetr 패키지 공식 배포 (rfdetr 1.13.2) | `rf-detr-large-2026.pth` | 136.0 MB | Apache 2.0 | `rfdetr/` | 선택 |
 | 8 | RTMDet-R L (DOTA, 3x) | 회전 박스 탐지 사전학습 | OpenMMLab (MMRotate `metafile.yml` 의 URL) | `rotated_rtmdet_l-3x-dota.pth` | 444.5 MB | Apache 2.0 ※ | `mmrotate/` | ✔ |
 | 9 | CSPNeXt-L (ImageNet) | RTMDet-R 백본 초기화 | OpenMMLab (설정 파일 `init_cfg` 의 URL) | `cspnext-l_imagenet.pth` | 109.0 MB | Apache 2.0 | `mmrotate/` | ✔ |
 
 ※ RTMDet-R 가중치는 DOTA 데이터(학술 목적 조건)로 학습된 것입니다. 코드·가중치 라이선스와 별도로 사업 사용 가능 여부를 법무에 확인하세요.
 필요 없다면 `load_from` 을 빼고 CSPNeXt 백본에서 바로 학습할 수 있습니다(정확도는 다소 낮아질 수 있음).
 
-**필수 합계 약 19.5 GB**(Qwen3-VL 17.5 GB가 대부분), 선택 모델(SAM 2.1 Small, RF-DETR Large) 포함 시 약 19.8 GB.
+**필수 합계 약 19.5 GB**(Qwen3-VL 17.5 GB가 대부분), 선택 모델(SAM 2.1 Small, RF-DETR Large) 포함 **릴리스 전체 19.82 GB**(37개 파일).
 
 ## 1-1. GitHub 릴리스에서 받기 (비공개 저장소 `SongJae/msis`, 릴리스 `weights-v1`)
 
