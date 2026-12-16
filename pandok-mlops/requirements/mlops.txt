@@ -1,0 +1,5 @@
+# MLflow 서버 · Airflow (서버별 설치). Airflow 는 공식 constraints 파일과 함께 받으세요.
+mlflow>=2.15
+apache-airflow>=2.9
+tritonclient[http]>=2.45
+cvat-sdk>=2.20

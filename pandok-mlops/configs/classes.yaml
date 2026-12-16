@@ -1,0 +1,13 @@
+# 표준 분류표 (예시)
+# 사업에서 쓰는 표준 판독 분류체계로 교체하세요. id는 1부터, 학습 중에는 바꾸지 마세요.
+classes:
+  - {id: 1, name: bus,        ko: 버스,   aliases: [버스, 대형버스, 버스 주기, 버스열]}
+  - {id: 2, name: car,        ko: 승용차, aliases: [승용차, 차량 주차, 주차구역, 승용]}
+  - {id: 3, name: building,   ko: 건물,   aliases: [건물, 본관, 청사]}
+  - {id: 4, name: warehouse,  ko: 창고,   aliases: [창고, 저장고]}
+  - {id: 5, name: vehicle,    ko: 차량,   aliases: [차량, 적색차량, 트럭]}
+
+# 판독관이 여러 객체를 한 박스로 묶은 경우(예: "버스 5대")
+#   group_policy: group  → 'bus' 그룹 박스로 그대로 학습
+#   group_policy: split  → SAM 2로 박스 안을 개별 객체로 나눠 학습 (pandok/refine/sam2_refine.py)
+group_policy: group

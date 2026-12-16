@@ -1,0 +1,60 @@
+# 모델 가중치를 GitHub 서버에서 받아 이 저장소의 릴리스에 올린다 (폐쇄망 반입용 단일 다운로드 창구).
+# Actions 탭 → "weights-release" → Run workflow 로 실행. 약 30~60분 소요.
+name: weights-release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 릴리스 태그
+        default: weights-v1
+        required: true
+      include_optional:
+        description: 선택 모델(SAM 2.1 Small, RF-DETR Large)도 포함
+        type: boolean
+        default: true
+      only:
+        description: 일부 모델만 다시 올릴 때 id를 공백으로 구분 (비우면 전체)
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      HF_HUB_ENABLE_HF_TRANSFER: "0"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 러너 디스크 확보 (사용 안 하는 도구 삭제)
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          sudo docker image prune --all --force || true
+          df -h /
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 패키지 설치 (CPU torch — 가중치 다운로드만 하므로 GPU 불필요)
+        run: |
+          pip install --upgrade pip
+          pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install rfdetr huggingface_hub pyyaml
+
+      - name: 릴리스 만들기 (없으면)
+        run: |
+          gh release view "${{ inputs.tag }}" >/dev/null 2>&1 || \
+          gh release create "${{ inputs.tag }}" --title "Model weights (${{ inputs.tag }})" \
+            --notes "폐쇄망 반입용 모델 가중치. 받는 법: pandok-mlops/offline/MODEL_WEIGHTS.md 와 assemble_weights.py 참고. 2GB 넘는 파일은 .partNNN 조각으로 나뉘어 있음."
+
+      - name: 가중치 받기 → 해시 대조 → 조각 업로드
+        run: |
+          ARGS="--tag ${{ inputs.tag }}"
+          if [ "${{ inputs.include_optional }}" = "true" ]; then ARGS="$ARGS --all"; fi
+          if [ -n "${{ inputs.only }}" ]; then ARGS="$ARGS --only ${{ inputs.only }}"; fi
+          python pandok-mlops/offline/release_weights.py $ARGS

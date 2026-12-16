@@ -1,0 +1,6 @@
+# PP-OCRv5 (PaddlePaddle 환경은 torch 와 CUDA 충돌을 피하려고 별도 가상환경 권장)
+# paddlepaddle-gpu 는 Paddle 공식 인덱스에서 받음 (download_online.sh 의 PADDLE_INDEX)
+paddlepaddle-gpu>=3.0
+paddleocr>=3.0
+opencv-python-headless>=4.8
+pyyaml>=6.0

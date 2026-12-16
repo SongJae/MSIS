@@ -1,0 +1,5 @@
+# MMRotate 1.x 전용 환경(컨테이너 권장): mmcv 2.0.x / mmdet 3.0.x 가 요구하는 구버전 torch 조합
+# 예) torch 2.0.1 + cu118. mmcv 는 OpenMMLab 인덱스의 미리 빌드된 휠을 받음(download_online.sh)
+mmengine>=0.7,<1.0
+mmcv>=2.0.0,<2.1.0
+mmdet>=3.0.0,<3.1.0

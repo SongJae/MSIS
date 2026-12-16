@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+bundle/
+weights_release/
+data/
+runs/
+*.pth
+*.pt
+*.safetensors
+*.onnx

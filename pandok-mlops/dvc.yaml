@@ -1,0 +1,44 @@
+# DVC 파이프라인 — "데이터판 git": 어떤 판독영상·어떤 규칙·어떤 검수본으로 만든 데이터셋인지 버전을 남긴다.
+# 실행:  dvc repro        (바뀐 단계만 다시 실행)
+# 기록:  git add dvc.lock && git commit -m "dataset v2"  → 모델 학습 시 --data-version 으로 이 커밋을 남김
+# 원격 저장소는 폐쇄망 NAS:  dvc remote add -d nas /mnt/nas/pandok-dvc
+stages:
+  extract:
+    cmd: python scripts/run_extract.py --pairs data/pairs.csv --out data/extracted --no-debug
+    deps:
+      - data/pairs.csv
+      - data/raw            # 원본·판독영상 (dvc add data/raw 로 추적)
+      - pandok/extract
+    params:
+      - configs/pipeline.yaml:
+          - align
+          - mask
+          - classify
+          - link
+    outs:
+      - data/extracted:
+          persist: true     # CVAT 검수본(labels_reviewed.json)이 지워지지 않게
+
+  ocr_normalize:
+    cmd: python scripts/run_ocr_normalize.py --extracted data/extracted
+    deps:
+      - data/extracted
+      - pandok/ocr
+      - pandok/normalize
+      - configs/classes.yaml
+    params:
+      - configs/pipeline.yaml:
+          - ocr
+          - normalize
+
+  build_dataset:
+    cmd: python -m pandok.dataset.build --extracted data/extracted --pairs data/pairs.csv --out data/dataset
+    deps:
+      - data/extracted
+      - pandok/dataset
+      - configs/classes.yaml
+    params:
+      - configs/pipeline.yaml:
+          - dataset
+    outs:
+      - data/dataset
