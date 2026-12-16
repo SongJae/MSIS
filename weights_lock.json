@@ -1,0 +1,1597 @@
+{
+ "tag": "weights-v1",
+ "created_utc": "2026-12-16T01:01:27+00:00",
+ "part_size": 1992294400,
+ "models": {
+  "sam2.1-hiera-large": {
+   "repo": "facebook/sam2.1-hiera-large",
+   "revision": "665f8e2ad61cf5f53d65644ff27c8ee525124610",
+   "files": [
+    {
+     "name": "sam2.1_hiera_large.pt",
+     "target_path": "sam2/sam2.1_hiera_large.pt",
+     "bytes": 898083611,
+     "sha256": "2647878d5dfa5098f2f8649825738a9345572bae2d4350a2468587ece47dd318",
+     "upstream_sha256": "2647878d5dfa5098f2f8649825738a9345572bae2d4350a2468587ece47dd318",
+     "release_assets": [
+      "sam2.1-hiera-large--sam2.1_hiera_large.pt"
+     ],
+     "assets": [
+      "sam2.1-hiera-large--sam2.1_hiera_large.pt.c000",
+      "sam2.1-hiera-large--sam2.1_hiera_large.pt.c001",
+      "sam2.1-hiera-large--sam2.1_hiera_large.pt.c002",
+      "sam2.1-hiera-large--sam2.1_hiera_large.pt.c003",
+      "sam2.1-hiera-large--sam2.1_hiera_large.pt.c004",
+      "sam2.1-hiera-large--sam2.1_hiera_large.pt.c005",
+      "sam2.1-hiera-large--sam2.1_hiera_large.pt.c006",
+      "sam2.1-hiera-large--sam2.1_hiera_large.pt.c007",
+      "sam2.1-hiera-large--sam2.1_hiera_large.pt.c008",
+      "sam2.1-hiera-large--sam2.1_hiera_large.pt.c009"
+     ]
+    },
+    {
+     "name": "sam2.1_hiera_l.yaml",
+     "target_path": "sam2/sam2.1_hiera_l.yaml",
+     "bytes": 3798,
+     "sha256": "545e4325aa5c19a1615d43c946b07276ed4c57214eacf1437e38fa3d9374f636",
+     "upstream_sha256": null,
+     "release_assets": [
+      "sam2.1-hiera-large--sam2.1_hiera_l.yaml"
+     ],
+     "assets": [
+      "sam2.1-hiera-large--sam2.1_hiera_l.yaml"
+     ]
+    }
+   ],
+   "license": "Apache-2.0",
+   "target": "sam2/",
+   "role": "박스 보정 / 묶음 박스 분할 (pandok/refine/sam2_refine.py)"
+  },
+  "sam2.1-hiera-small": {
+   "repo": "facebook/sam2.1-hiera-small",
+   "revision": "ee5bba1d82bb8749febdf90f45e84b687142ba03",
+   "files": [
+    {
+     "name": "sam2.1_hiera_small.pt",
+     "target_path": "sam2-small/sam2.1_hiera_small.pt",
+     "bytes": 184416285,
+     "sha256": "6d1aa6f30de5c92224f8172114de081d104bbd23dd9dc5c58996f0cad5dc4d38",
+     "upstream_sha256": "6d1aa6f30de5c92224f8172114de081d104bbd23dd9dc5c58996f0cad5dc4d38",
+     "release_assets": [
+      "sam2.1-hiera-small--sam2.1_hiera_small.pt"
+     ],
+     "assets": [
+      "sam2.1-hiera-small--sam2.1_hiera_small.pt.c000",
+      "sam2.1-hiera-small--sam2.1_hiera_small.pt.c001"
+     ]
+    },
+    {
+     "name": "sam2.1_hiera_s.yaml",
+     "target_path": "sam2-small/sam2.1_hiera_s.yaml",
+     "bytes": 3761,
+     "sha256": "632e5cd0104f5ab6cd4f9d2dfd80a8e7240e481ad7960a13cad2ae3504b88dbd",
+     "upstream_sha256": null,
+     "release_assets": [
+      "sam2.1-hiera-small--sam2.1_hiera_s.yaml"
+     ],
+     "assets": [
+      "sam2.1-hiera-small--sam2.1_hiera_s.yaml"
+     ]
+    }
+   ],
+   "license": "Apache-2.0",
+   "target": "sam2-small/",
+   "role": "CVAT 검수 화면의 SAM 2 보조 도구(interactor) — 작업자 클릭 보조"
+  },
+  "korean_PP-OCRv5_mobile_rec": {
+   "repo": "PaddlePaddle/korean_PP-OCRv5_mobile_rec",
+   "revision": "c02ecaf1f22bfd1c618cce154fd19185b47e663a",
+   "files": [
+    {
+     "name": "inference.pdiparams",
+     "target_path": "paddleocr/korean_PP-OCRv5_mobile_rec/inference.pdiparams",
+     "bytes": 13342671,
+     "sha256": "cac3e5f12cf04aaa77f6a5bc704e4e736ef2908476551891d84b41b4e9090462",
+     "upstream_sha256": "cac3e5f12cf04aaa77f6a5bc704e4e736ef2908476551891d84b41b4e9090462",
+     "release_assets": [
+      "korean_PP-OCRv5_mobile_rec--inference.pdiparams"
+     ],
+     "assets": [
+      "korean_PP-OCRv5_mobile_rec--inference.pdiparams"
+     ]
+    },
+    {
+     "name": "inference.json",
+     "target_path": "paddleocr/korean_PP-OCRv5_mobile_rec/inference.json",
+     "bytes": 217724,
+     "sha256": "562404e3c590c50c93778d5f0a94df21b47b5ab8f3ea6d47c7f8a7930c3bc844",
+     "upstream_sha256": null,
+     "release_assets": [
+      "korean_PP-OCRv5_mobile_rec--inference.json"
+     ],
+     "assets": [
+      "korean_PP-OCRv5_mobile_rec--inference.json"
+     ]
+    },
+    {
+     "name": "inference.yml",
+     "target_path": "paddleocr/korean_PP-OCRv5_mobile_rec/inference.yml",
+     "bytes": 96039,
+     "sha256": "f757fa1c40e99edcf27e9cce879b93eb2a51fa46f5ef39095689b8c37dd75998",
+     "upstream_sha256": null,
+     "release_assets": [
+      "korean_PP-OCRv5_mobile_rec--inference.yml"
+     ],
+     "assets": [
+      "korean_PP-OCRv5_mobile_rec--inference.yml"
+     ]
+    },
+    {
+     "name": "config.json",
+     "target_path": "paddleocr/korean_PP-OCRv5_mobile_rec/config.json",
+     "bytes": 229129,
+     "sha256": "c86a49d6301e6c4ff3398a87a2a1926b3521a46e90042833e18bbfa8ba6165c2",
+     "upstream_sha256": null,
+     "release_assets": [
+      "korean_PP-OCRv5_mobile_rec--config.json"
+     ],
+     "assets": [
+      "korean_PP-OCRv5_mobile_rec--config.json"
+     ]
+    }
+   ],
+   "license": "Apache-2.0",
+   "target": "paddleocr/korean_PP-OCRv5_mobile_rec/",
+   "role": "주기 글자 인식 (pandok/ocr/paddle_ocr.py)"
+  },
+  "Qwen3-VL-8B-Instruct": {
+   "repo": "Qwen/Qwen3-VL-8B-Instruct",
+   "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+   "files": [
+    {
+     "name": "model-00001-of-00004.safetensors",
+     "target_path": "qwen3-vl/Qwen3-VL-8B-Instruct/model-00001-of-00004.safetensors",
+     "bytes": 4902275944,
+     "sha256": "d5d0aef0eb170fc7453a296c43c0849a56f510555d3588e4fd662bb35490aefa",
+     "upstream_sha256": "d5d0aef0eb170fc7453a296c43c0849a56f510555d3588e4fd662bb35490aefa",
+     "release_assets": [
+      "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.part000",
+      "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.part001",
+      "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.part002"
+     ],
+     "assets": [
+      "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c000",
+      "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c001",
+      "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c002",
+      "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c003",
+      "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c004",
+      "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c005",
+      "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c006",
+      "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c007",
+      "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c008",
+      "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c009",
+      "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c010",
+      "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c011",
+      "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c012",
+      "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c013",
+      "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c014",
+      "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c015",
+      "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c016",
+      "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c017",
+      "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c018",
+      "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c019",
+      "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c020",
+      "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c021",
+      "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c022",
+      "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c023",
+      "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c024",
+      "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c025",
+      "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c026",
+      "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c027",
+      "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c028",
+      "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c029",
+      "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c030",
+      "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c031",
+      "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c032",
+      "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c033",
+      "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c034",
+      "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c035",
+      "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c036",
+      "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c037",
+      "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c038",
+      "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c039",
+      "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c040",
+      "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c041",
+      "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c042",
+      "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c043",
+      "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c044",
+      "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c045",
+      "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c046",
+      "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c047",
+      "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c048",
+      "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c049",
+      "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c050",
+      "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c051"
+     ]
+    },
+    {
+     "name": "model-00002-of-00004.safetensors",
+     "target_path": "qwen3-vl/Qwen3-VL-8B-Instruct/model-00002-of-00004.safetensors",
+     "bytes": 4915962496,
+     "sha256": "8be88fb5501e4d5719a6d4cc212e6a13480330e74f3e8c77daa1a68f199106b5",
+     "upstream_sha256": "8be88fb5501e4d5719a6d4cc212e6a13480330e74f3e8c77daa1a68f199106b5",
+     "release_assets": [
+      "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.part000",
+      "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.part001",
+      "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.part002"
+     ],
+     "assets": [
+      "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c000",
+      "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c001",
+      "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c002",
+      "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c003",
+      "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c004",
+      "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c005",
+      "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c006",
+      "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c007",
+      "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c008",
+      "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c009",
+      "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c010",
+      "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c011",
+      "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c012",
+      "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c013",
+      "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c014",
+      "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c015",
+      "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c016",
+      "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c017",
+      "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c018",
+      "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c019",
+      "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c020",
+      "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c021",
+      "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c022",
+      "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c023",
+      "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c024",
+      "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c025",
+      "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c026",
+      "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c027",
+      "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c028",
+      "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c029",
+      "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c030",
+      "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c031",
+      "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c032",
+      "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c033",
+      "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c034",
+      "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c035",
+      "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c036",
+      "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c037",
+      "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c038",
+      "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c039",
+      "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c040",
+      "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c041",
+      "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c042",
+      "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c043",
+      "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c044",
+      "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c045",
+      "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c046",
+      "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c047",
+      "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c048",
+      "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c049",
+      "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c050",
+      "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c051",
+      "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c052"
+     ]
+    },
+    {
+     "name": "model-00003-of-00004.safetensors",
+     "target_path": "qwen3-vl/Qwen3-VL-8B-Instruct/model-00003-of-00004.safetensors",
+     "bytes": 4999831048,
+     "sha256": "83de00eafe6e0d57ccd009dbcf71c9974d74df2f016c27afb7e95aafd16b2192",
+     "upstream_sha256": "83de00eafe6e0d57ccd009dbcf71c9974d74df2f016c27afb7e95aafd16b2192",
+     "release_assets": [
+      "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.part000",
+      "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.part001",
+      "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.part002"
+     ],
+     "assets": [
+      "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c000",
+      "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c001",
+      "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c002",
+      "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c003",
+      "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c004",
+      "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c005",
+      "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c006",
+      "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c007",
+      "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c008",
+      "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c009",
+      "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c010",
+      "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c011",
+      "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c012",
+      "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c013",
+      "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c014",
+      "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c015",
+      "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c016",
+      "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c017",
+      "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c018",
+      "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c019",
+      "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c020",
+      "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c021",
+      "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c022",
+      "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c023",
+      "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c024",
+      "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c025",
+      "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c026",
+      "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c027",
+      "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c028",
+      "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c029",
+      "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c030",
+      "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c031",
+      "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c032",
+      "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c033",
+      "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c034",
+      "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c035",
+      "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c036",
+      "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c037",
+      "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c038",
+      "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c039",
+      "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c040",
+      "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c041",
+      "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c042",
+      "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c043",
+      "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c044",
+      "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c045",
+      "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c046",
+      "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c047",
+      "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c048",
+      "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c049",
+      "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c050",
+      "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c051",
+      "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c052"
+     ]
+    },
+    {
+     "name": "model-00004-of-00004.safetensors",
+     "target_path": "qwen3-vl/Qwen3-VL-8B-Instruct/model-00004-of-00004.safetensors",
+     "bytes": 2716270024,
+     "sha256": "0a88b98e9f96270973f567e6a2c103ede6ccdf915ca3075e21c755604d0377a5",
+     "upstream_sha256": "0a88b98e9f96270973f567e6a2c103ede6ccdf915ca3075e21c755604d0377a5",
+     "release_assets": [
+      "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.part000",
+      "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.part001"
+     ],
+     "assets": [
+      "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.c000",
+      "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.c001",
+      "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.c002",
+      "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.c003",
+      "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.c004",
+      "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.c005",
+      "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.c006",
+      "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.c007",
+      "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.c008",
+      "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.c009",
+      "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.c010",
+      "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.c011",
+      "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.c012",
+      "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.c013",
+      "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.c014",
+      "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.c015",
+      "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.c016",
+      "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.c017",
+      "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.c018",
+      "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.c019",
+      "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.c020",
+      "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.c021",
+      "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.c022",
+      "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.c023",
+      "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.c024",
+      "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.c025",
+      "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.c026",
+      "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.c027",
+      "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.c028"
+     ]
+    },
+    {
+     "name": "model.safetensors.index.json",
+     "target_path": "qwen3-vl/Qwen3-VL-8B-Instruct/model.safetensors.index.json",
+     "bytes": 67759,
+     "sha256": "520b2e05079402e9468a8701d03d1154d14b2599593afb6effa7fb60c1bff070",
+     "upstream_sha256": null,
+     "release_assets": [
+      "Qwen3-VL-8B-Instruct--model.safetensors.index.json"
+     ],
+     "assets": [
+      "Qwen3-VL-8B-Instruct--model.safetensors.index.json"
+     ]
+    },
+    {
+     "name": "config.json",
+     "target_path": "qwen3-vl/Qwen3-VL-8B-Instruct/config.json",
+     "bytes": 1474,
+     "sha256": "5cd452860dc1e9c29dd71cc3cef7f39b338b7a40793f7a260655c2d3568f3661",
+     "upstream_sha256": null,
+     "release_assets": [
+      "Qwen3-VL-8B-Instruct--config.json"
+     ],
+     "assets": [
+      "Qwen3-VL-8B-Instruct--config.json"
+     ]
+    },
+    {
+     "name": "generation_config.json",
+     "target_path": "qwen3-vl/Qwen3-VL-8B-Instruct/generation_config.json",
+     "bytes": 269,
+     "sha256": "8469742d1fce0de951c8909b26a2c0c0d8490837ce476efb114da9e0cefc4d44",
+     "upstream_sha256": null,
+     "release_assets": [
+      "Qwen3-VL-8B-Instruct--generation_config.json"
+     ],
+     "assets": [
+      "Qwen3-VL-8B-Instruct--generation_config.json"
+     ]
+    },
+    {
+     "name": "chat_template.json",
+     "target_path": "qwen3-vl/Qwen3-VL-8B-Instruct/chat_template.json",
+     "bytes": 5499,
+     "sha256": "5c72a170d2a4a1a3bc5adad2e689ae28138a9700e5b8c96c0266331e86c0acce",
+     "upstream_sha256": null,
+     "release_assets": [
+      "Qwen3-VL-8B-Instruct--chat_template.json"
+     ],
+     "assets": [
+      "Qwen3-VL-8B-Instruct--chat_template.json"
+     ]
+    },
+    {
+     "name": "preprocessor_config.json",
+     "target_path": "qwen3-vl/Qwen3-VL-8B-Instruct/preprocessor_config.json",
+     "bytes": 390,
+     "sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+     "upstream_sha256": null,
+     "release_assets": [
+      "Qwen3-VL-8B-Instruct--preprocessor_config.json"
+     ],
+     "assets": [
+      "Qwen3-VL-8B-Instruct--preprocessor_config.json"
+     ]
+    },
+    {
+     "name": "video_preprocessor_config.json",
+     "target_path": "qwen3-vl/Qwen3-VL-8B-Instruct/video_preprocessor_config.json",
+     "bytes": 385,
+     "sha256": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+     "upstream_sha256": null,
+     "release_assets": [
+      "Qwen3-VL-8B-Instruct--video_preprocessor_config.json"
+     ],
+     "assets": [
+      "Qwen3-VL-8B-Instruct--video_preprocessor_config.json"
+     ]
+    },
+    {
+     "name": "tokenizer.json",
+     "target_path": "qwen3-vl/Qwen3-VL-8B-Instruct/tokenizer.json",
+     "bytes": 7032403,
+     "sha256": "a5d85b6dcc535e6b93115a9ef287e6132fdbf30270da6218194ba742261173c7",
+     "upstream_sha256": null,
+     "release_assets": [
+      "Qwen3-VL-8B-Instruct--tokenizer.json"
+     ],
+     "assets": [
+      "Qwen3-VL-8B-Instruct--tokenizer.json"
+     ]
+    },
+    {
+     "name": "tokenizer_config.json",
+     "target_path": "qwen3-vl/Qwen3-VL-8B-Instruct/tokenizer_config.json",
+     "bytes": 10868,
+     "sha256": "c2da771801886ad9ae98181793ffd3dfb7f1af30f6f7c6a4e15d7dbba52e2399",
+     "upstream_sha256": null,
+     "release_assets": [
+      "Qwen3-VL-8B-Instruct--tokenizer_config.json"
+     ],
+     "assets": [
+      "Qwen3-VL-8B-Instruct--tokenizer_config.json"
+     ]
+    },
+    {
+     "name": "vocab.json",
+     "target_path": "qwen3-vl/Qwen3-VL-8B-Instruct/vocab.json",
+     "bytes": 2776833,
+     "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+     "upstream_sha256": null,
+     "release_assets": [
+      "Qwen3-VL-8B-Instruct--vocab.json"
+     ],
+     "assets": [
+      "Qwen3-VL-8B-Instruct--vocab.json"
+     ]
+    },
+    {
+     "name": "merges.txt",
+     "target_path": "qwen3-vl/Qwen3-VL-8B-Instruct/merges.txt",
+     "bytes": 1671839,
+     "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+     "upstream_sha256": null,
+     "release_assets": [
+      "Qwen3-VL-8B-Instruct--merges.txt"
+     ],
+     "assets": [
+      "Qwen3-VL-8B-Instruct--merges.txt"
+     ]
+    }
+   ],
+   "license": "Apache-2.0",
+   "target": "qwen3-vl/Qwen3-VL-8B-Instruct/",
+   "role": "주기 정규화 VLM (pandok/normalize/qwen_vl.py, vLLM 서빙)"
+  },
+  "dinov2-small": {
+   "repo": "facebook/dinov2-small",
+   "files": [],
+   "license": "Apache-2.0",
+   "target": "hf_cache/",
+   "role": "RF-DETR 백본 설정 참조용 (RF-DETR 가 transformers 로 백본 구성을 읽을 때 사용)"
+  },
+  "rf-detr-medium": {
+   "package": "rfdetr==?",
+   "files": [
+    {
+     "name": "rf-detr-medium.pth",
+     "target_path": "rfdetr/rf-detr-medium.pth",
+     "bytes": 404992918,
+     "sha256": "749ff6071828aaffac63e204c4f4135ed3d6cdae4d702e086c360edc3b5768c8",
+     "upstream_sha256": null,
+     "release_assets": [
+      "rf-detr-medium--rf-detr-medium.pth"
+     ],
+     "assets": [
+      "rf-detr-medium--rf-detr-medium.pth.c000",
+      "rf-detr-medium--rf-detr-medium.pth.c001",
+      "rf-detr-medium--rf-detr-medium.pth.c002",
+      "rf-detr-medium--rf-detr-medium.pth.c003",
+      "rf-detr-medium--rf-detr-medium.pth.c004"
+     ]
+    }
+   ],
+   "license": "Apache-2.0",
+   "target": "rfdetr/",
+   "role": "수평 박스 탐지 사전학습 가중치 (pandok/detect/train_rfdetr.py)"
+  },
+  "rf-detr-large": {
+   "package": "rfdetr==?",
+   "files": [
+    {
+     "name": "rf-detr-large-2026.pth",
+     "target_path": "rfdetr/rf-detr-large-2026.pth",
+     "bytes": 135954129,
+     "sha256": "0f4e20e19a99c0f8a62b5685f57f6c8b5c371c59081feda6752a0561a79ccf38",
+     "upstream_sha256": null,
+     "release_assets": [
+      "rf-detr-large--rf-detr-large-2026.pth"
+     ],
+     "assets": [
+      "rf-detr-large--rf-detr-large-2026.pth.c000",
+      "rf-detr-large--rf-detr-large-2026.pth.c001"
+     ]
+    }
+   ],
+   "license": "Apache-2.0",
+   "target": "rfdetr/",
+   "role": "수평 박스 탐지 사전학습 가중치(대형, 선택)"
+  },
+  "rotated_rtmdet_l-3x-dota": {
+   "url": "https://download.openmmlab.com/mmrotate/v1.0/rotated_rtmdet/rotated_rtmdet_l-3x-dota/rotated_rtmdet_l-3x-dota-23992372.pth",
+   "files": [
+    {
+     "name": "rotated_rtmdet_l-3x-dota.pth",
+     "target_path": "mmrotate/rotated_rtmdet_l-3x-dota.pth",
+     "bytes": 444506688,
+     "sha256": "239923720abd6f35631ba98d941656451853bd90742b30f2db4a66ac0b09371e",
+     "upstream_sha256_prefix": "23992372",
+     "release_assets": [
+      "rotated_rtmdet_l-3x-dota--rotated_rtmdet_l-3x-dota.pth"
+     ],
+     "assets": [
+      "rotated_rtmdet_l-3x-dota--rotated_rtmdet_l-3x-dota.pth.c000",
+      "rotated_rtmdet_l-3x-dota--rotated_rtmdet_l-3x-dota.pth.c001",
+      "rotated_rtmdet_l-3x-dota--rotated_rtmdet_l-3x-dota.pth.c002",
+      "rotated_rtmdet_l-3x-dota--rotated_rtmdet_l-3x-dota.pth.c003",
+      "rotated_rtmdet_l-3x-dota--rotated_rtmdet_l-3x-dota.pth.c004"
+     ]
+    }
+   ],
+   "license": "Apache-2.0",
+   "target": "mmrotate/",
+   "role": "회전 박스 탐지 사전학습 가중치(DOTA) (pandok/detect/mmrotate_config.py 의 load_from)"
+  },
+  "cspnext-l-imagenet": {
+   "url": "https://download.openmmlab.com/mmdetection/v3.0/rtmdet/cspnext_rsb_pretrain/cspnext-l_8xb256-rsb-a1-600e_in1k-6a760974.pth",
+   "files": [
+    {
+     "name": "cspnext-l_imagenet.pth",
+     "target_path": "mmrotate/cspnext-l_imagenet.pth",
+     "bytes": 108962398,
+     "sha256": "6a7609745272569ba9a693f5c8b452cd355f5676c9e45521209e7deecaba375f",
+     "upstream_sha256_prefix": "6a760974",
+     "release_assets": [
+      "cspnext-l-imagenet--cspnext-l_imagenet.pth"
+     ],
+     "assets": [
+      "cspnext-l-imagenet--cspnext-l_imagenet.pth.c000",
+      "cspnext-l-imagenet--cspnext-l_imagenet.pth.c001"
+     ]
+    }
+   ],
+   "license": "Apache-2.0",
+   "target": "mmrotate/",
+   "role": "RTMDet-R 백본 초기화 가중치 (설정 파일 init_cfg 가 원래 인터넷 URL을 가리킴)"
+  },
+  "hf_cache": {
+   "license": "각 모델 라이선스 따름",
+   "target": "hf_cache/",
+   "files": [
+    {
+     "name": "hf_cache.tar.gz",
+     "target_path": "hf_cache/",
+     "bytes": 81955521,
+     "sha256": "a05acd31b0278298443fd996d40ff48a07dfa0146e5a6f9727aab5a607bee0d5",
+     "extract": true,
+     "release_assets": [
+      "hf_cache.tar.gz"
+     ],
+     "assets": [
+      "hf_cache.tar.gz"
+     ]
+    }
+   ]
+  }
+ },
+ "chunk_size": 94371840,
+ "branches": {
+  "weights-01": [
+   {
+    "name": "sam2.1-hiera-large--sam2.1_hiera_large.pt.c000",
+    "bytes": 94371840
+   },
+   {
+    "name": "sam2.1-hiera-large--sam2.1_hiera_large.pt.c001",
+    "bytes": 94371840
+   },
+   {
+    "name": "sam2.1-hiera-large--sam2.1_hiera_large.pt.c002",
+    "bytes": 94371840
+   },
+   {
+    "name": "sam2.1-hiera-large--sam2.1_hiera_large.pt.c003",
+    "bytes": 94371840
+   },
+   {
+    "name": "sam2.1-hiera-large--sam2.1_hiera_large.pt.c004",
+    "bytes": 94371840
+   },
+   {
+    "name": "sam2.1-hiera-large--sam2.1_hiera_large.pt.c005",
+    "bytes": 94371840
+   },
+   {
+    "name": "sam2.1-hiera-large--sam2.1_hiera_large.pt.c006",
+    "bytes": 94371840
+   },
+   {
+    "name": "sam2.1-hiera-large--sam2.1_hiera_large.pt.c007",
+    "bytes": 94371840
+   },
+   {
+    "name": "sam2.1-hiera-large--sam2.1_hiera_large.pt.c008",
+    "bytes": 94371840
+   },
+   {
+    "name": "sam2.1-hiera-large--sam2.1_hiera_large.pt.c009",
+    "bytes": 48737051
+   },
+   {
+    "name": "sam2.1-hiera-large--sam2.1_hiera_l.yaml",
+    "bytes": 3798
+   },
+   {
+    "name": "sam2.1-hiera-small--sam2.1_hiera_small.pt.c000",
+    "bytes": 94371840
+   },
+   {
+    "name": "sam2.1-hiera-small--sam2.1_hiera_small.pt.c001",
+    "bytes": 90044445
+   },
+   {
+    "name": "sam2.1-hiera-small--sam2.1_hiera_s.yaml",
+    "bytes": 3761
+   },
+   {
+    "name": "korean_PP-OCRv5_mobile_rec--inference.pdiparams",
+    "bytes": 13342671
+   },
+   {
+    "name": "korean_PP-OCRv5_mobile_rec--inference.json",
+    "bytes": 217724
+   },
+   {
+    "name": "korean_PP-OCRv5_mobile_rec--inference.yml",
+    "bytes": 96039
+   },
+   {
+    "name": "korean_PP-OCRv5_mobile_rec--config.json",
+    "bytes": 229129
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c000",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c001",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c002",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c003",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c004",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c005",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c006",
+    "bytes": 94371840
+   }
+  ],
+  "weights-02": [
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c007",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c008",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c009",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c010",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c011",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c012",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c013",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c014",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c015",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c016",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c017",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c018",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c019",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c020",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c021",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c022",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c023",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c024",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c025",
+    "bytes": 94371840
+   }
+  ],
+  "weights-03": [
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c026",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c027",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c028",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c029",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c030",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c031",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c032",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c033",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c034",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c035",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c036",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c037",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c038",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c039",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c040",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c041",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c042",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c043",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c044",
+    "bytes": 94371840
+   }
+  ],
+  "weights-04": [
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c045",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c046",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c047",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c048",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c049",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c050",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00001-of-00004.safetensors.c051",
+    "bytes": 89312104
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c000",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c001",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c002",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c003",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c004",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c005",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c006",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c007",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c008",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c009",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c010",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c011",
+    "bytes": 94371840
+   }
+  ],
+  "weights-05": [
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c012",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c013",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c014",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c015",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c016",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c017",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c018",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c019",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c020",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c021",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c022",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c023",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c024",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c025",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c026",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c027",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c028",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c029",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c030",
+    "bytes": 94371840
+   }
+  ],
+  "weights-06": [
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c031",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c032",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c033",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c034",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c035",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c036",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c037",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c038",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c039",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c040",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c041",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c042",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c043",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c044",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c045",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c046",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c047",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c048",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c049",
+    "bytes": 94371840
+   }
+  ],
+  "weights-07": [
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c050",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c051",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00002-of-00004.safetensors.c052",
+    "bytes": 8626816
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c000",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c001",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c002",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c003",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c004",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c005",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c006",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c007",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c008",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c009",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c010",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c011",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c012",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c013",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c014",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c015",
+    "bytes": 94371840
+   }
+  ],
+  "weights-08": [
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c016",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c017",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c018",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c019",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c020",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c021",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c022",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c023",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c024",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c025",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c026",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c027",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c028",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c029",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c030",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c031",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c032",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c033",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c034",
+    "bytes": 94371840
+   }
+  ],
+  "weights-09": [
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c035",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c036",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c037",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c038",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c039",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c040",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c041",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c042",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c043",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c044",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c045",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c046",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c047",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c048",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c049",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c050",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c051",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00003-of-00004.safetensors.c052",
+    "bytes": 92495368
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.c000",
+    "bytes": 94371840
+   }
+  ],
+  "weights-10": [
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.c001",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.c002",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.c003",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.c004",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.c005",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.c006",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.c007",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.c008",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.c009",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.c010",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.c011",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.c012",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.c013",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.c014",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.c015",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.c016",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.c017",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.c018",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.c019",
+    "bytes": 94371840
+   }
+  ],
+  "weights-11": [
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.c020",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.c021",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.c022",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.c023",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.c024",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.c025",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.c026",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.c027",
+    "bytes": 94371840
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model-00004-of-00004.safetensors.c028",
+    "bytes": 73858504
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--model.safetensors.index.json",
+    "bytes": 67759
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--config.json",
+    "bytes": 1474
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--generation_config.json",
+    "bytes": 269
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--chat_template.json",
+    "bytes": 5499
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--preprocessor_config.json",
+    "bytes": 390
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--video_preprocessor_config.json",
+    "bytes": 385
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--tokenizer.json",
+    "bytes": 7032403
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--tokenizer_config.json",
+    "bytes": 10868
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--vocab.json",
+    "bytes": 2776833
+   },
+   {
+    "name": "Qwen3-VL-8B-Instruct--merges.txt",
+    "bytes": 1671839
+   },
+   {
+    "name": "rf-detr-medium--rf-detr-medium.pth.c000",
+    "bytes": 94371840
+   },
+   {
+    "name": "rf-detr-medium--rf-detr-medium.pth.c001",
+    "bytes": 94371840
+   },
+   {
+    "name": "rf-detr-medium--rf-detr-medium.pth.c002",
+    "bytes": 94371840
+   },
+   {
+    "name": "rf-detr-medium--rf-detr-medium.pth.c003",
+    "bytes": 94371840
+   },
+   {
+    "name": "rf-detr-medium--rf-detr-medium.pth.c004",
+    "bytes": 27505558
+   },
+   {
+    "name": "rf-detr-large--rf-detr-large-2026.pth.c000",
+    "bytes": 94371840
+   },
+   {
+    "name": "rf-detr-large--rf-detr-large-2026.pth.c001",
+    "bytes": 41582289
+   },
+   {
+    "name": "rotated_rtmdet_l-3x-dota--rotated_rtmdet_l-3x-dota.pth.c000",
+    "bytes": 94371840
+   },
+   {
+    "name": "rotated_rtmdet_l-3x-dota--rotated_rtmdet_l-3x-dota.pth.c001",
+    "bytes": 94371840
+   },
+   {
+    "name": "rotated_rtmdet_l-3x-dota--rotated_rtmdet_l-3x-dota.pth.c002",
+    "bytes": 94371840
+   },
+   {
+    "name": "rotated_rtmdet_l-3x-dota--rotated_rtmdet_l-3x-dota.pth.c003",
+    "bytes": 94371840
+   }
+  ],
+  "weights-12": [
+   {
+    "name": "rotated_rtmdet_l-3x-dota--rotated_rtmdet_l-3x-dota.pth.c004",
+    "bytes": 67019328
+   },
+   {
+    "name": "cspnext-l-imagenet--cspnext-l_imagenet.pth.c000",
+    "bytes": 94371840
+   },
+   {
+    "name": "cspnext-l-imagenet--cspnext-l_imagenet.pth.c001",
+    "bytes": 14590558
+   },
+   {
+    "name": "hf_cache.tar.gz",
+    "bytes": 81955521
+   }
+  ]
+ },
+ "distribution": "git-branches"
+}
