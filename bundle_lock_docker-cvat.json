@@ -1,0 +1,127 @@
+{
+ "tag": "bundle",
+ "chunk_size": 94371840,
+ "branches": {
+  "bundle-docker-cvat-01": [
+   "docker-cvat--cvat.tar.gz.c000",
+   "docker-cvat--cvat.tar.gz.c001",
+   "docker-cvat--cvat.tar.gz.c002",
+   "docker-cvat--cvat.tar.gz.c003",
+   "docker-cvat--cvat.tar.gz.c004",
+   "docker-cvat--cvat.tar.gz.c005",
+   "docker-cvat--cvat.tar.gz.c006",
+   "docker-cvat--cvat.tar.gz.c007",
+   "docker-cvat--cvat.tar.gz.c008",
+   "docker-cvat--cvat.tar.gz.c009",
+   "docker-cvat--cvat.tar.gz.c010",
+   "docker-cvat--cvat.tar.gz.c011",
+   "docker-cvat--cvat.tar.gz.c012",
+   "docker-cvat--cvat.tar.gz.c013",
+   "docker-cvat--cvat.tar.gz.c014"
+  ]
+ },
+ "models": {
+  "docker-cvat": {
+   "meta": {
+    "images": {
+     "apache/kvrocks:2.7.0": {
+      "id": "sha256:b335ccf7f19144656f569fc56b2c8450dbad8384a98727f1e93e07f671a7aeb9",
+      "repo_digests": [
+       "apache/kvrocks@sha256:b335ccf7f19144656f569fc56b2c8450dbad8384a98727f1e93e07f671a7aeb9"
+      ],
+      "size": 16503995
+     },
+     "clickhouse/clickhouse-server:23.11-alpine": {
+      "id": "sha256:731d490d85e5572ad2f519f0e467d8dc604bf692cb52541434e612a9747c1cf4",
+      "repo_digests": [
+       "clickhouse/clickhouse-server@sha256:731d490d85e5572ad2f519f0e467d8dc604bf692cb52541434e612a9747c1cf4"
+      ],
+      "size": 286522909
+     },
+     "cvat/server:v2.20.0": {
+      "id": "sha256:97fdb026f73a018c12d38519d8070905c84585e5f5264c2ec1dcafef2653a790",
+      "repo_digests": [
+       "cvat/server@sha256:97fdb026f73a018c12d38519d8070905c84585e5f5264c2ec1dcafef2653a790"
+      ],
+      "size": 656411149
+     },
+     "cvat/ui:v2.20.0": {
+      "id": "sha256:ed5a830d33dfcc74d34f1572fe392ec39f43ebb07a7c7d5d5536297537449628",
+      "repo_digests": [
+       "cvat/ui@sha256:ed5a830d33dfcc74d34f1572fe392ec39f43ebb07a7c7d5d5536297537449628"
+      ],
+      "size": 36831738
+     },
+     "grafana/grafana-oss:10.1.2": {
+      "id": "sha256:63854c5592bab6c7b8ac2ceb35b420925465eb24ef05f2402e4cb805253efb46",
+      "repo_digests": [
+       "grafana/grafana-oss@sha256:63854c5592bab6c7b8ac2ceb35b420925465eb24ef05f2402e4cb805253efb46"
+      ],
+      "size": 109149307
+     },
+     "openpolicyagent/opa:0.63.0": {
+      "id": "sha256:d186780196907cbd596c9b70fa9563da9b7d37699dc446867bd777ced2d1714c",
+      "repo_digests": [
+       "openpolicyagent/opa@sha256:d186780196907cbd596c9b70fa9563da9b7d37699dc446867bd777ced2d1714c"
+      ],
+      "size": 32504368
+     },
+     "postgres:15-alpine": {
+      "id": "sha256:2e7e6344f4d7374d441fadcf75f78025c797f3cc96938d7af60b733f10b43fe4",
+      "repo_digests": [
+       "postgres@sha256:2e7e6344f4d7374d441fadcf75f78025c797f3cc96938d7af60b733f10b43fe4"
+      ],
+      "size": 118187245
+     },
+     "redis:7.2.3-alpine": {
+      "id": "sha256:090276da2603db19b154602c374f505d94c10ea57e9749fc3e68e955284bf0fd",
+      "repo_digests": [
+       "redis@sha256:090276da2603db19b154602c374f505d94c10ea57e9749fc3e68e955284bf0fd"
+      ],
+      "size": 16771696
+     },
+     "timberio/vector:0.26.0-alpine": {
+      "id": "sha256:13779856a8afe8240a1549208040dec12a50cd9b9d98b577d9327d2c212499d8",
+      "repo_digests": [
+       "timberio/vector@sha256:13779856a8afe8240a1549208040dec12a50cd9b9d98b577d9327d2c212499d8"
+      ],
+      "size": 43642510
+     },
+     "traefik:v2.10": {
+      "id": "sha256:6341b98aec5ec8969b99e9730f4c5b22cca3103d42b6bbe4b7a3c910758fe565",
+      "repo_digests": [
+       "traefik@sha256:6341b98aec5ec8969b99e9730f4c5b22cca3103d42b6bbe4b7a3c910758fe565"
+      ],
+      "size": 43239993
+     }
+    }
+   },
+   "files": [
+    {
+     "name": "cvat.tar.gz",
+     "target_path": "docker/cvat.tar.gz",
+     "bytes": 1352529438,
+     "sha256": "c13f60e69f8283ccb83707b34eab7bb23e0836c3ee83a5be8bcfa24cf0dd4303",
+     "assets": [
+      "docker-cvat--cvat.tar.gz.c000",
+      "docker-cvat--cvat.tar.gz.c001",
+      "docker-cvat--cvat.tar.gz.c002",
+      "docker-cvat--cvat.tar.gz.c003",
+      "docker-cvat--cvat.tar.gz.c004",
+      "docker-cvat--cvat.tar.gz.c005",
+      "docker-cvat--cvat.tar.gz.c006",
+      "docker-cvat--cvat.tar.gz.c007",
+      "docker-cvat--cvat.tar.gz.c008",
+      "docker-cvat--cvat.tar.gz.c009",
+      "docker-cvat--cvat.tar.gz.c010",
+      "docker-cvat--cvat.tar.gz.c011",
+      "docker-cvat--cvat.tar.gz.c012",
+      "docker-cvat--cvat.tar.gz.c013",
+      "docker-cvat--cvat.tar.gz.c014"
+     ],
+     "extract": false
+    }
+   ]
+  }
+ }
+}
