@@ -1,0 +1,28 @@
+{
+ "tag": "bundle",
+ "chunk_size": 94371840,
+ "branches": {
+  "bundle-wheels-core-01": [
+   "wheels-core--core.c000",
+   "wheels-core--core.c001"
+  ]
+ },
+ "models": {
+  "wheels-core": {
+   "meta": {},
+   "files": [
+    {
+     "name": "core",
+     "target_path": "wheels/core",
+     "bytes": 119521280,
+     "sha256": "4111fa1c19dc09540e607998f984c9f8d084c328fdfbb0bbe31d5f78cf20d793",
+     "assets": [
+      "wheels-core--core.c000",
+      "wheels-core--core.c001"
+     ],
+     "extract": true
+    }
+   ]
+  }
+ }
+}
