@@ -1,0 +1,107 @@
+{
+ "tag": "bundle",
+ "chunk_size": 94371840,
+ "branches": {
+  "bundle-docker-mmrotate-01": [
+   "docker-mmrotate--mmrotate.tar.gz.c000",
+   "docker-mmrotate--mmrotate.tar.gz.c001",
+   "docker-mmrotate--mmrotate.tar.gz.c002",
+   "docker-mmrotate--mmrotate.tar.gz.c003",
+   "docker-mmrotate--mmrotate.tar.gz.c004",
+   "docker-mmrotate--mmrotate.tar.gz.c005",
+   "docker-mmrotate--mmrotate.tar.gz.c006",
+   "docker-mmrotate--mmrotate.tar.gz.c007",
+   "docker-mmrotate--mmrotate.tar.gz.c008",
+   "docker-mmrotate--mmrotate.tar.gz.c009",
+   "docker-mmrotate--mmrotate.tar.gz.c010",
+   "docker-mmrotate--mmrotate.tar.gz.c011",
+   "docker-mmrotate--mmrotate.tar.gz.c012",
+   "docker-mmrotate--mmrotate.tar.gz.c013",
+   "docker-mmrotate--mmrotate.tar.gz.c014",
+   "docker-mmrotate--mmrotate.tar.gz.c015",
+   "docker-mmrotate--mmrotate.tar.gz.c016",
+   "docker-mmrotate--mmrotate.tar.gz.c017",
+   "docker-mmrotate--mmrotate.tar.gz.c018"
+  ],
+  "bundle-docker-mmrotate-02": [
+   "docker-mmrotate--mmrotate.tar.gz.c019",
+   "docker-mmrotate--mmrotate.tar.gz.c020",
+   "docker-mmrotate--mmrotate.tar.gz.c021",
+   "docker-mmrotate--mmrotate.tar.gz.c022",
+   "docker-mmrotate--mmrotate.tar.gz.c023",
+   "docker-mmrotate--mmrotate.tar.gz.c024",
+   "docker-mmrotate--mmrotate.tar.gz.c025",
+   "docker-mmrotate--mmrotate.tar.gz.c026",
+   "docker-mmrotate--mmrotate.tar.gz.c027",
+   "docker-mmrotate--mmrotate.tar.gz.c028",
+   "docker-mmrotate--mmrotate.tar.gz.c029",
+   "docker-mmrotate--mmrotate.tar.gz.c030",
+   "docker-mmrotate--mmrotate.tar.gz.c031",
+   "docker-mmrotate--mmrotate.tar.gz.c032",
+   "docker-mmrotate--mmrotate.tar.gz.c033",
+   "docker-mmrotate--mmrotate.tar.gz.c034",
+   "docker-mmrotate--mmrotate.tar.gz.c035",
+   "docker-mmrotate--mmrotate.tar.gz.c036"
+  ]
+ },
+ "models": {
+  "docker-mmrotate": {
+   "meta": {
+    "images": {
+     "pandok/mmrotate:1.0.0rc1": {
+      "id": "sha256:6f76588c665eca5de43c375b31ba75a6ee7ef25e6338a0d091bc3a69744f3918",
+      "size": 3431034229
+     }
+    }
+   },
+   "files": [
+    {
+     "name": "mmrotate.tar.gz",
+     "target_path": "docker/mmrotate.tar.gz",
+     "bytes": 3416614767,
+     "sha256": "91b9ae5b60478612f8e890ec8638ce0d094fc7d0b7fee053bbc424e7a879092a",
+     "assets": [
+      "docker-mmrotate--mmrotate.tar.gz.c000",
+      "docker-mmrotate--mmrotate.tar.gz.c001",
+      "docker-mmrotate--mmrotate.tar.gz.c002",
+      "docker-mmrotate--mmrotate.tar.gz.c003",
+      "docker-mmrotate--mmrotate.tar.gz.c004",
+      "docker-mmrotate--mmrotate.tar.gz.c005",
+      "docker-mmrotate--mmrotate.tar.gz.c006",
+      "docker-mmrotate--mmrotate.tar.gz.c007",
+      "docker-mmrotate--mmrotate.tar.gz.c008",
+      "docker-mmrotate--mmrotate.tar.gz.c009",
+      "docker-mmrotate--mmrotate.tar.gz.c010",
+      "docker-mmrotate--mmrotate.tar.gz.c011",
+      "docker-mmrotate--mmrotate.tar.gz.c012",
+      "docker-mmrotate--mmrotate.tar.gz.c013",
+      "docker-mmrotate--mmrotate.tar.gz.c014",
+      "docker-mmrotate--mmrotate.tar.gz.c015",
+      "docker-mmrotate--mmrotate.tar.gz.c016",
+      "docker-mmrotate--mmrotate.tar.gz.c017",
+      "docker-mmrotate--mmrotate.tar.gz.c018",
+      "docker-mmrotate--mmrotate.tar.gz.c019",
+      "docker-mmrotate--mmrotate.tar.gz.c020",
+      "docker-mmrotate--mmrotate.tar.gz.c021",
+      "docker-mmrotate--mmrotate.tar.gz.c022",
+      "docker-mmrotate--mmrotate.tar.gz.c023",
+      "docker-mmrotate--mmrotate.tar.gz.c024",
+      "docker-mmrotate--mmrotate.tar.gz.c025",
+      "docker-mmrotate--mmrotate.tar.gz.c026",
+      "docker-mmrotate--mmrotate.tar.gz.c027",
+      "docker-mmrotate--mmrotate.tar.gz.c028",
+      "docker-mmrotate--mmrotate.tar.gz.c029",
+      "docker-mmrotate--mmrotate.tar.gz.c030",
+      "docker-mmrotate--mmrotate.tar.gz.c031",
+      "docker-mmrotate--mmrotate.tar.gz.c032",
+      "docker-mmrotate--mmrotate.tar.gz.c033",
+      "docker-mmrotate--mmrotate.tar.gz.c034",
+      "docker-mmrotate--mmrotate.tar.gz.c035",
+      "docker-mmrotate--mmrotate.tar.gz.c036"
+     ],
+     "extract": false
+    }
+   ]
+  }
+ }
+}
