@@ -1,0 +1,124 @@
+# 폐쇄망 반입 번들(파이썬 패키지 · 소스 · 도커 이미지)을 만들어 bundle-<구성품>-NN 브랜치에 90 MiB 조각으로 올린다.
+# 대상: x86_64, Python 3.12, NVIDIA 드라이버 CUDA 13.x (cu128 / cu126 빌드 사용)
+# 받는 법: pandok-mlops/offline/BUNDLE.md
+name: bundle
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/bundle.yml
+      - pandok-mlops/mlops/docker/mmrotate.Dockerfile
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  STB: pandok-mlops/offline/stream_to_branches.py
+
+jobs:
+  wheels:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 디스크 확보
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost || true
+      - name: 휠 받기 (Python 3.12 / x86_64)
+        working-directory: pandok-mlops
+        run: |
+          set -eux
+          W=$RUNNER_TEMP/wheels; mkdir -p $W/{core,torch,ocr,mlops}
+          python -m pip install -U pip wheel setuptools
+          pip download -r requirements/core.txt -d $W/core
+          pip download -r requirements/torch.txt -d $W/torch --extra-index-url https://download.pytorch.org/whl/cu128
+          SAM2_BUILD_CUDA=0 pip wheel --no-deps "git+https://github.com/facebookresearch/sam2.git" -w $W/torch
+          pip download -r requirements/ocr.txt -d $W/ocr --extra-index-url https://www.paddlepaddle.org.cn/packages/stable/cu126/
+          AF=2.10.5
+          pip download "apache-airflow==$AF" -d $W/mlops --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-$AF/constraints-3.12.txt"
+          pip download "mlflow>=2.15" "tritonclient[http]>=2.45" "cvat-sdk>=2.20" -d $W/mlops
+          # pip, setuptools, wheel 도 함께 (폐쇄망 venv 업그레이드용)
+          for e in core torch ocr mlops; do pip download pip setuptools wheel -d $W/$e; done
+          du -sh $W/*
+      - name: 휠 → 브랜치
+        run: |
+          for e in core torch ocr mlops; do
+            tar -cf - -C $RUNNER_TEMP/wheels/$e . | python3 $STB --name wheels-$e --target-path wheels/$e --extract --repo $GITHUB_REPOSITORY --work $RUNNER_TEMP/stb
+          done
+      - name: 소스 (MMRotate 설정 파일, CVAT docker-compose)
+        run: |
+          set -eux
+          S=$RUNNER_TEMP/src; mkdir -p $S
+          git clone -q --depth 1 -b v1.0.0rc1 https://github.com/open-mmlab/mmrotate.git $S/mmrotate
+          git clone -q --depth 1 -b v2.20.0 https://github.com/cvat-ai/cvat.git $S/cvat
+          rm -rf $S/*/.git
+          tar -czf - -C $S . | python3 $STB --name src --target-path src --extract --repo $GITHUB_REPOSITORY --work $RUNNER_TEMP/stb
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: vllm
+            images: vllm/vllm-openai:latest
+          - name: triton
+            images: nvcr.io/nvidia/tritonserver:24.08-py3
+          - name: mlflow
+            images: ghcr.io/mlflow/mlflow:latest
+          - name: mmrotate
+            build: pandok/mmrotate:1.0.0rc1
+          - name: cvat
+            cvat: v2.20.0
+    steps:
+      - uses: actions/checkout@v4
+      - name: 디스크 확보 (도커 저장소를 /mnt 로)
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache /usr/local/share/boost || true
+          sudo docker system prune -af || true
+          sudo systemctl stop docker
+          echo '{"data-root":"/mnt/docker"}' | sudo tee /etc/docker/daemon.json
+          sudo systemctl start docker
+          df -h / /mnt
+      - name: 이미지 준비
+        id: img
+        run: |
+          set -eux
+          if [ -n "${{ matrix.build }}" ]; then
+            docker build -f pandok-mlops/mlops/docker/mmrotate.Dockerfile -t "${{ matrix.build }}" pandok-mlops/mlops/docker
+            IMGS="${{ matrix.build }}"
+          elif [ -n "${{ matrix.cvat }}" ]; then
+            git clone -q --depth 1 -b ${{ matrix.cvat }} https://github.com/cvat-ai/cvat.git $RUNNER_TEMP/cvat
+            cd $RUNNER_TEMP/cvat
+            export CVAT_VERSION=${{ matrix.cvat }}
+            docker compose pull
+            IMGS=$(docker compose config --images | sort -u | tr '\n' ' ')
+          else
+            IMGS="${{ matrix.images }}"
+            for i in $IMGS; do docker pull "$i"; done
+          fi
+          echo "imgs=$IMGS" >> $GITHUB_OUTPUT
+          python3 - $IMGS > $RUNNER_TEMP/meta.json <<'PY'
+          import json, subprocess, sys
+          out = {}
+          for i in sys.argv[1:]:
+              r = json.loads(subprocess.run(["docker", "image", "inspect", i], capture_output=True, text=True).stdout)[0]
+              out[i] = {"id": r["Id"], "repo_digests": r.get("RepoDigests", []), "size": r["Size"]}
+          print(json.dumps({"images": out}))
+          PY
+          cat $RUNNER_TEMP/meta.json
+          if [ "${{ matrix.name }}" = "vllm" ]; then
+            docker run --rm --entrypoint python3 vllm/vllm-openai:latest -c "import importlib.metadata as m; print('vllm', m.version('vllm'))" || true
+          fi
+          df -h /mnt
+      - name: docker save → 브랜치
+        run: |
+          docker save ${{ steps.img.outputs.imgs }} | gzip -1 | \
+            python3 $STB --name docker-${{ matrix.name }} --target-path docker/${{ matrix.name }}.tar.gz \
+              --meta "$(cat $RUNNER_TEMP/meta.json)" --repo $GITHUB_REPOSITORY --work $RUNNER_TEMP/stb

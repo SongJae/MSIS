@@ -27,14 +27,18 @@ def main():
     ap.add_argument("--assets", required=True, nargs="+", help="조각 파일이 있는 폴더(여러 개 가능)")
     ap.add_argument("--out", required=True, help="모델 루트(PANDOK_MODEL_ROOT)")
     ap.add_argument("--keep-parts", action="store_true", help="합친 뒤 조각 파일을 지우지 않음")
+    ap.add_argument("--lock", default="weights_lock.json",
+                    help="잠금 파일 이름(패턴 가능). 반입 번들은 'bundle_lock_*.json'")
     a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     dirs = [Path(d) for d in a.assets if Path(d).is_dir()]
-    lock_path = next((d / "weights_lock.json" for d in dirs if (d / "weights_lock.json").exists()), None)
-    if lock_path is None:
-        raise SystemExit("weights_lock.json 을 찾지 못함")
-    lock = json.load(open(lock_path, encoding="utf-8"))
+    lock_paths = sorted({p for d in dirs for p in d.glob(a.lock)})
+    if not lock_paths:
+        raise SystemExit(f"{a.lock} 을 찾지 못함")
+    lock = json.load(open(lock_paths[0], encoding="utf-8"))
+    for lp in lock_paths[1:]:                       # 여러 구성품 잠금 파일 합치기
+        lock["models"].update(json.load(open(lp, encoding="utf-8"))["models"])
     where = {}
     for d in dirs:
         for p in d.iterdir():
@@ -81,7 +85,8 @@ def main():
                 for x in f["assets"]:
                     (src / x).unlink()
             print(f"OK {mid}/{f['name']} → {dst}")
-    (out / "weights_lock.json").write_text(json.dumps(lock, ensure_ascii=False, indent=1), encoding="utf-8")
+    lock_out = "weights_lock.json" if "*" not in a.lock else "bundle_lock.json"
+    (out / lock_out).write_text(json.dumps(lock, ensure_ascii=False, indent=1), encoding="utf-8")
     print("모두 검증 통과" if bad == 0 else f"문제 {bad}건")
     raise SystemExit(1 if bad else 0)
 
