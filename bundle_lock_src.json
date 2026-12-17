@@ -1,0 +1,28 @@
+{
+ "tag": "bundle",
+ "chunk_size": 94371840,
+ "branches": {
+  "bundle-src-01": [
+   "src--src.c000",
+   "src--src.c001"
+  ]
+ },
+ "models": {
+  "src": {
+   "meta": {},
+   "files": [
+    {
+     "name": "src",
+     "target_path": "src",
+     "bytes": 94539905,
+     "sha256": "058d0ed44bcac2a82542b8ef70ebe5d601d837ba07076721aeeb7037f5d6bb40",
+     "assets": [
+      "src--src.c000",
+      "src--src.c001"
+     ],
+     "extract": true
+    }
+   ]
+  }
+ }
+}
