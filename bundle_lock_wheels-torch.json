@@ -1,0 +1,102 @@
+{
+ "tag": "bundle",
+ "chunk_size": 94371840,
+ "branches": {
+  "bundle-wheels-torch-01": [
+   "wheels-torch--torch.c000",
+   "wheels-torch--torch.c001",
+   "wheels-torch--torch.c002",
+   "wheels-torch--torch.c003",
+   "wheels-torch--torch.c004",
+   "wheels-torch--torch.c005",
+   "wheels-torch--torch.c006",
+   "wheels-torch--torch.c007",
+   "wheels-torch--torch.c008",
+   "wheels-torch--torch.c009",
+   "wheels-torch--torch.c010",
+   "wheels-torch--torch.c011",
+   "wheels-torch--torch.c012",
+   "wheels-torch--torch.c013",
+   "wheels-torch--torch.c014",
+   "wheels-torch--torch.c015",
+   "wheels-torch--torch.c016",
+   "wheels-torch--torch.c017",
+   "wheels-torch--torch.c018"
+  ],
+  "bundle-wheels-torch-02": [
+   "wheels-torch--torch.c019",
+   "wheels-torch--torch.c020",
+   "wheels-torch--torch.c021",
+   "wheels-torch--torch.c022",
+   "wheels-torch--torch.c023",
+   "wheels-torch--torch.c024",
+   "wheels-torch--torch.c025",
+   "wheels-torch--torch.c026",
+   "wheels-torch--torch.c027",
+   "wheels-torch--torch.c028",
+   "wheels-torch--torch.c029",
+   "wheels-torch--torch.c030",
+   "wheels-torch--torch.c031",
+   "wheels-torch--torch.c032",
+   "wheels-torch--torch.c033",
+   "wheels-torch--torch.c034",
+   "wheels-torch--torch.c035",
+   "wheels-torch--torch.c036",
+   "wheels-torch--torch.c037"
+  ]
+ },
+ "models": {
+  "wheels-torch": {
+   "meta": {},
+   "files": [
+    {
+     "name": "torch",
+     "target_path": "wheels/torch",
+     "bytes": 3568783360,
+     "sha256": "7fa08b5a38d9704f9585d4a96c92bf93a77388c29c500093d13eb1cad01e282d",
+     "assets": [
+      "wheels-torch--torch.c000",
+      "wheels-torch--torch.c001",
+      "wheels-torch--torch.c002",
+      "wheels-torch--torch.c003",
+      "wheels-torch--torch.c004",
+      "wheels-torch--torch.c005",
+      "wheels-torch--torch.c006",
+      "wheels-torch--torch.c007",
+      "wheels-torch--torch.c008",
+      "wheels-torch--torch.c009",
+      "wheels-torch--torch.c010",
+      "wheels-torch--torch.c011",
+      "wheels-torch--torch.c012",
+      "wheels-torch--torch.c013",
+      "wheels-torch--torch.c014",
+      "wheels-torch--torch.c015",
+      "wheels-torch--torch.c016",
+      "wheels-torch--torch.c017",
+      "wheels-torch--torch.c018",
+      "wheels-torch--torch.c019",
+      "wheels-torch--torch.c020",
+      "wheels-torch--torch.c021",
+      "wheels-torch--torch.c022",
+      "wheels-torch--torch.c023",
+      "wheels-torch--torch.c024",
+      "wheels-torch--torch.c025",
+      "wheels-torch--torch.c026",
+      "wheels-torch--torch.c027",
+      "wheels-torch--torch.c028",
+      "wheels-torch--torch.c029",
+      "wheels-torch--torch.c030",
+      "wheels-torch--torch.c031",
+      "wheels-torch--torch.c032",
+      "wheels-torch--torch.c033",
+      "wheels-torch--torch.c034",
+      "wheels-torch--torch.c035",
+      "wheels-torch--torch.c036",
+      "wheels-torch--torch.c037"
+     ],
+     "extract": true
+    }
+   ]
+  }
+ }
+}
