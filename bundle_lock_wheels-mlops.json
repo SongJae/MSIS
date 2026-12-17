@@ -1,0 +1,30 @@
+{
+ "tag": "bundle",
+ "chunk_size": 94371840,
+ "branches": {
+  "bundle-wheels-mlops-01": [
+   "wheels-mlops--mlops.c000",
+   "wheels-mlops--mlops.c001",
+   "wheels-mlops--mlops.c002"
+  ]
+ },
+ "models": {
+  "wheels-mlops": {
+   "meta": {},
+   "files": [
+    {
+     "name": "mlops",
+     "target_path": "wheels/mlops",
+     "bytes": 265789440,
+     "sha256": "056781aed6bb1e99b92e6cbfb3803519a75ae5ea49bd23e68f59d1f294be856d",
+     "assets": [
+      "wheels-mlops--mlops.c000",
+      "wheels-mlops--mlops.c001",
+      "wheels-mlops--mlops.c002"
+     ],
+     "extract": true
+    }
+   ]
+  }
+ }
+}
