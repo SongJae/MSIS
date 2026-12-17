@@ -1,0 +1,42 @@
+{
+ "tag": "bundle",
+ "chunk_size": 94371840,
+ "branches": {
+  "bundle-docker-mlflow-01": [
+   "docker-mlflow--mlflow.tar.gz.c000",
+   "docker-mlflow--mlflow.tar.gz.c001",
+   "docker-mlflow--mlflow.tar.gz.c002",
+   "docker-mlflow--mlflow.tar.gz.c003"
+  ]
+ },
+ "models": {
+  "docker-mlflow": {
+   "meta": {
+    "images": {
+     "ghcr.io/mlflow/mlflow:latest": {
+      "id": "sha256:1e80413dc811c16a74a67d32092e144cd45b76bfb4fbabee23ea0d454b180607",
+      "repo_digests": [
+       "ghcr.io/mlflow/mlflow@sha256:1e80413dc811c16a74a67d32092e144cd45b76bfb4fbabee23ea0d454b180607"
+      ],
+      "size": 305587857
+     }
+    }
+   },
+   "files": [
+    {
+     "name": "mlflow.tar.gz",
+     "target_path": "docker/mlflow.tar.gz",
+     "bytes": 303997243,
+     "sha256": "484b7b1dde6a5871e0cbb3d99eeb8aa9e951ce7f9f282a8aab48d36edacb9fd2",
+     "assets": [
+      "docker-mlflow--mlflow.tar.gz.c000",
+      "docker-mlflow--mlflow.tar.gz.c001",
+      "docker-mlflow--mlflow.tar.gz.c002",
+      "docker-mlflow--mlflow.tar.gz.c003"
+     ],
+     "extract": false
+    }
+   ]
+  }
+ }
+}
